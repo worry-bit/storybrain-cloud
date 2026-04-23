@@ -66,14 +66,14 @@ def generate_mock_stories(count: int = 1000) -> list[StoryDocument]:
         story_id = f"mock-story-{index + 1:04d}"
         title = f"{base_title} {index + 1:04d}"
         educational_goal = {
-            "courage": "build confidence",
-            "sharing": "practice sharing",
-            "dinosaur": "gentle self-control",
-            "bedtime": "calm down before sleep",
-            "friendship": "repair friendship",
-            "nature": "notice nature",
-            "emotion": "name emotions",
-            "curiosity": "ask safe questions",
+            "courage": "建立信心",
+            "sharing": "练习分享",
+            "dinosaur": "温和地管理音量和动作",
+            "bedtime": "睡前安静下来",
+            "friendship": "修复友谊",
+            "nature": "观察自然",
+            "emotion": "说出自己的情绪",
+            "curiosity": "提出安全的问题",
         }[canonical_theme]
         summary = (
             f"这是一个关于{zh_theme}的温和儿童故事。"

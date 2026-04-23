@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from storybrain_orchestration.workflow import StoryNarrationWorkflow
 from storybrain_rag.mock_corpus import generate_mock_stories
+from storybrain_rag.postgres_store import PostgresStoryStore
 from storybrain_rag.store import InMemoryStoryStore
 from storybrain_safety.policy import SafetyPolicy
 from storybrain_shared.schemas import (
@@ -33,7 +34,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-store = InMemoryStoryStore()
+store = (
+    PostgresStoryStore(settings.database_url)
+    if settings.storage_backend == "postgres" and settings.database_url
+    else InMemoryStoryStore()
+)
 safety_policy = SafetyPolicy()
 tts_provider = MockTTSProvider()
 workflow = StoryNarrationWorkflow(store=store, safety_policy=safety_policy, tts_provider=tts_provider)

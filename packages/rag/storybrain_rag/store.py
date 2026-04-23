@@ -64,6 +64,7 @@ class InMemoryStoryStore:
             status="started",
             messages=[],
             retrieval_traces=[],
+            citations=[],
             safety_decisions=[],
             audit_logs=[],
         )
@@ -94,6 +95,10 @@ class InMemoryStoryStore:
         self._traces[trace.id] = trace
         self._sessions[trace.session_id].retrieval_traces.append(trace)
         return trace
+
+    def add_citations(self, session_id: str, trace_id: str, citations: list[Citation]) -> list[Citation]:
+        self._sessions[session_id].citations.extend(citations)
+        return citations
 
     def add_audit_log(self, session_id: str, action: str, resource_type: str, resource_id: str, event: dict) -> AuditLog:
         audit_log = AuditLog(

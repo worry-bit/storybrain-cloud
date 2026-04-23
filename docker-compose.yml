@@ -23,7 +23,7 @@ services:
       dockerfile: apps/api/Dockerfile
     environment:
       STORYBRAIN_ENV: local
-      STORYBRAIN_STORAGE_BACKEND: memory
+      STORYBRAIN_STORAGE_BACKEND: postgres
       STORYBRAIN_MOCK_STORY_COUNT: "1000"
       STORYBRAIN_ENABLE_MOCK_TTS: "true"
       DATABASE_URL: postgresql://storybrain:storybrain@postgres:5432/storybrain

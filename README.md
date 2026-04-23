@@ -142,4 +142,18 @@ npm run dev --prefix apps/web
 
 The local Docker baseline is defined in `docker-compose.yml`. This environment expects Docker to be installed locally.
 
+Run with PostgreSQL persistence:
+
+```bash
+docker compose up -d postgres
+PYTHONPATH=apps/api:packages/orchestration:packages/rag:packages/safety:packages/speech:packages/shared \
+  DATABASE_URL=postgresql://storybrain:storybrain@localhost:5432/storybrain \
+  STORYBRAIN_STORAGE_BACKEND=postgres \
+  .venv/bin/python scripts/seed_mock_stories.py
+PYTHONPATH=apps/api:packages/orchestration:packages/rag:packages/safety:packages/speech:packages/shared \
+  DATABASE_URL=postgresql://storybrain:storybrain@localhost:5432/storybrain \
+  STORYBRAIN_STORAGE_BACKEND=postgres \
+  .venv/bin/uvicorn storybrain_api.main:app --reload
+```
+
 The GitHub Actions API test workflow is stored as `docs/ci/github-actions-api-tests.yml`. Move it to `.github/workflows/ci.yml` when pushing with a token that has the `workflow` scope.

@@ -90,6 +90,7 @@ class AdminSessionResponse(BaseModel):
     status: str
     messages: list[MessageRecord]
     retrieval_traces: list[RetrievalTrace]
+    citations: list[Citation] = Field(default_factory=list)
     safety_decisions: list[SafetyDecision]
     audit_logs: list[AuditLog]
 

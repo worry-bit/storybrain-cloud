@@ -12,7 +12,7 @@ THEME_KEYWORDS = {
     "sharing": ("分享", "轮流", "share", "sharing"),
     "dinosaur": ("恐龙", "霸王龙", "三角龙", "dinosaur"),
     "bedtime": ("睡前", "晚安", "睡觉", "bedtime"),
-    "friendship": ("朋友", "友谊", "伙伴", "friend"),
+    "friendship": ("好朋友", "友谊", "伙伴", "friendship"),
     "nature": ("森林", "自然", "星星", "海边", "nature"),
     "emotion": ("情绪", "生气", "难过", "开心", "emotion"),
     "curiosity": ("为什么", "好奇", "探索", "发现", "curiosity"),

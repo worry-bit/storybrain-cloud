@@ -82,6 +82,7 @@ class StoryNarrationWorkflow:
             )
 
         citations = citations_from_results(trace.id, results)
+        self.store.add_citations(session.id, trace.id, citations)
         narration_script = self._build_controlled_script(request, results[0], softened=input_decision.decision == "rewrite")
         answer = (
             f"我推荐《{results[0].story.title}》。"
