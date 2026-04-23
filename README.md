@@ -99,4 +99,47 @@ Use mock data or explicitly open-licensed datasets only.
 
 ## Current Status
 
-Phase 0 baseline is being established. The repository intentionally starts with architecture and governance artifacts before implementation so the engineering work remains focused and explainable.
+Phase 1 minimal loop is now started. The API can run a deterministic local demo over a 1,000-story mock corpus:
+
+- request understanding through lightweight filter extraction
+- metadata-aware story retrieval
+- cited response
+- safety decisions
+- mock TTS
+- session, retrieval trace, and audit records
+
+## Local Development
+
+Create the Python environment and run API tests:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -e ".[dev]"
+.venv/bin/python -m pytest
+```
+
+Run the API:
+
+```bash
+PYTHONPATH=apps/api:packages/orchestration:packages/rag:packages/safety:packages/speech:packages/shared \
+  .venv/bin/uvicorn storybrain_api.main:app --reload
+```
+
+Try the story endpoint:
+
+```bash
+curl -X POST http://localhost:8000/v1/story/search-and-narrate \
+  -H "Content-Type: application/json" \
+  -d '{"query":"给 5 岁小朋友讲一个关于勇气的睡前故事，不要太刺激","include_tts":true}'
+```
+
+Run the web app after installing its dependencies:
+
+```bash
+npm install --prefix apps/web
+npm run dev --prefix apps/web
+```
+
+The local Docker baseline is defined in `docker-compose.yml`. This environment expects Docker to be installed locally.
+
+The GitHub Actions API test workflow is stored as `docs/ci/github-actions-api-tests.yml`. Move it to `.github/workflows/ci.yml` when pushing with a token that has the `workflow` scope.

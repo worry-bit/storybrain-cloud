@@ -16,3 +16,15 @@ Planned files for Phase 1:
 - API Dockerfile
 - Web Dockerfile
 - Database migration configuration
+
+## Current Baseline
+
+`docker-compose.yml` defines:
+
+- PostgreSQL with pgvector.
+- FastAPI service.
+- Next.js web service.
+
+`infra/postgres/001_init.sql` creates the Phase 1 schema for stories, chunks, retrieval traces, citations, safety decisions, audit logs, prompt templates, evaluations, users, and roles.
+
+The API defaults to an in-memory store for the first runnable loop. This keeps local tests fast and avoids requiring Docker on every contributor machine. The Postgres schema is ready for the next step: wiring the repository interface to persistent storage.

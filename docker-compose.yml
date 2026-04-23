@@ -1,0 +1,48 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: storybrain-postgres
+    environment:
+      POSTGRES_DB: storybrain
+      POSTGRES_USER: storybrain
+      POSTGRES_PASSWORD: storybrain
+    ports:
+      - "5432:5432"
+    volumes:
+      - storybrain_postgres:/var/lib/postgresql/data
+      - ./infra/postgres/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U storybrain -d storybrain"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      STORYBRAIN_ENV: local
+      STORYBRAIN_STORAGE_BACKEND: memory
+      STORYBRAIN_MOCK_STORY_COUNT: "1000"
+      STORYBRAIN_ENABLE_MOCK_TTS: "true"
+      DATABASE_URL: postgresql://storybrain:storybrain@postgres:5432/storybrain
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  storybrain_postgres:

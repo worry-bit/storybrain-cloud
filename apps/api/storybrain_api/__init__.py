@@ -1,0 +1,1 @@
+"""StoryBrain Cloud FastAPI application."""

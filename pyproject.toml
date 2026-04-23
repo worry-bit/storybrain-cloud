@@ -1,0 +1,35 @@
+[project]
+name = "storybrain-cloud"
+version = "0.1.0"
+description = "Cloud AI orchestration and knowledge engine for kid-safe story experiences"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115.0",
+  "httpx>=0.27.0",
+  "pydantic-settings>=2.4.0",
+  "uvicorn[standard]>=0.30.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0"
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = []
+
+[tool.pytest.ini_options]
+pythonpath = [
+  "apps/api",
+  "packages/orchestration",
+  "packages/rag",
+  "packages/safety",
+  "packages/speech",
+  "packages/shared"
+]
+testpaths = ["apps/api/tests"]
+addopts = "-q"
